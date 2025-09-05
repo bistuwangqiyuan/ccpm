@@ -1,12 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  output: 'export',
-  trailingSlash: true,
+  output: 'standalone',
   
   // Enable experimental features for better performance
   experimental: {
-    // optimizeCss: true, // Disabled due to critters module issue in static export
+    optimizeCss: true,
     scrollRestoration: true,
   },
   
@@ -22,7 +21,28 @@ const nextConfig: NextConfig = {
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
   },
   
-  // Security headers are configured in netlify.toml for static export
+  // Headers for security and performance
+  headers: async () => {
+    return [
+      {
+        source: '/(.*)',
+        headers: [
+          {
+            key: 'X-Frame-Options',
+            value: 'DENY',
+          },
+          {
+            key: 'X-Content-Type-Options',
+            value: 'nosniff',
+          },
+          {
+            key: 'Referrer-Policy',
+            value: 'strict-origin-when-cross-origin',
+          },
+        ],
+      },
+    ];
+  },
   
   // Environment variable handling for Supabase
   env: {
