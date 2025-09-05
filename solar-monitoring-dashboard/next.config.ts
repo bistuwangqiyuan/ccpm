@@ -6,7 +6,7 @@ const nextConfig: NextConfig = {
   
   // Enable experimental features for better performance
   experimental: {
-    optimizeCss: true,
+    // optimizeCss: true, // Disabled due to critters module issue in static export
     scrollRestoration: true,
   },
   
